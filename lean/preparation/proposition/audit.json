@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degree zero covers independent sets and isolated selected vertices with that common degree. Disconnected induced subgraphs are allowed, and the positive size condition excludes the empty choice.",
+      "clause": "finite-simple-induced-regular",
+      "conclusion": "All selected vertices have the same number of neighbors in the selected set. Retaining the ambient adjacency on that set gives precisely the required regular induced subgraph.",
+      "definitions": "A simple graph gives symmetric, loopless adjacency. For each selected vertex, the counted subtype consists of its neighbors within the same selected set, as required for an induced subgraph.",
+      "dependencies": "Mathlib supplies simple graphs, finite vertex sets and subtype cardinality. Relabeling along a bijection preserves adjacency, selected order and each induced degree.",
+      "hypotheses": "The host has exactly the specified finite order. The selected set is subject to the requested order condition, and the graph carries no regularity or connectivity assumption.",
+      "nonvacuity": "For every host order the edgeless graph is an instance of the universal graph quantifier. In each branch only subsets with positive order can satisfy its size condition.",
+      "quantifiers": "For each host graph on the given vertex set, the selected set and its common degree may depend on that host. The degree comparison is required for every selected vertex.",
+      "scope_and_credit": "This is the graph convention and induced regularity used by Dyson and McKay in Section One. The graph domain includes all finite undirected simple graphs of the prescribed order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A host smaller than the target order cannot contain a selected set of that order. A one-vertex host already qualifies at target order one.",
+      "clause": "least-exact-order-threshold",
+      "conclusion": "The selected cardinality equals the target order. The threshold is attained at a qualifying order, and its leastness excludes every smaller positive order from qualifying.",
+      "definitions": "The host-order set consists of positive orders at which the universal graph guarantee holds. Its least element has membership and is at most every other qualifying order.",
+      "dependencies": "Section One defines the exact threshold through emptiness of the avoiding family. This is equivalent to a universal existence guarantee and uses the ordinary least element of natural host orders.",
+      "hypotheses": "The target order is positive because it is at least the positive cutoff. The host-order predicate separately imposes positivity for the underlying minimum.",
+      "nonvacuity": "The diagonal Ramsey theorem guarantees a clique or independent set of the target order at some positive host order, so this set of orders is nonempty.",
+      "quantifiers": "For each target order in the tail, a threshold is chosen. At a qualifying host order every host graph must admit a selected set with the specified exact cardinality.",
+      "scope_and_credit": "The first displayed minimum on page one is the exact-order quantity used by Dyson and McKay in Question Four. The target allows all finite simple hosts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At target order one a singleton qualifies, and no host of smaller positive order is required. For larger targets a host with fewer vertices cannot qualify.",
+      "clause": "least-at-least-order-threshold",
+      "conclusion": "The selected set has cardinality greater than or equal to the target order. Equality is allowed, so every qualifying exact-order host order qualifies here too.",
+      "definitions": "The same host-order predicate uses the lower-bound condition on selected cardinality. Its least element is the minimum positive host order guaranteeing that property.",
+      "dependencies": "The second displayed minimum on page one uses the avoiding family for regular induced subgraphs of at least the target order. Emptiness gives the same host-order predicate.",
+      "hypotheses": "The target order is positive in the entire quantified tail. Subgraph order is measured on the selected vertices using the same regularity convention as in the exact branch.",
+      "nonvacuity": "Every exact-order Ramsey witness also meets the lower-bound condition. This makes the host-order set nonempty for each positive target order.",
+      "quantifiers": "At a qualifying positive host order, each host graph may have its own selected subset, whose cardinality may depend on that host and is bounded below by the target order.",
+      "scope_and_credit": "The at-least threshold is the second quantity defined in the paper. Earlier work motivated this parameter, and the comparison of the two thresholds is posed by Dyson and McKay.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The use of the Ramsey guarantee is over positive target orders only. The first target order has a singleton witness already at the first positive host order.",
+      "clause": "ramsey-existence-of-both-minima",
+      "conclusion": "Both qualifying sets contain a positive host order and therefore have unique least elements. The Lean existential variables name those minima through IsLeast.",
+      "definitions": "The avoiding families are empty precisely at positive host orders passing their respective guarantees. The target uses least elements of those two sets of orders.",
+      "dependencies": "The page-one Ramsey observation is mathematical background justifying existence of the minima. The target has only the Mathlib import and contains no Ramsey premise supplied by the solver.",
+      "hypotheses": "The diagonal Ramsey theorem applies to every finite simple host of sufficiently large order for the fixed target. A clique and an independent set both induce regular graphs.",
+      "nonvacuity": "The two threshold witnesses are tied to attained minima, so arbitrary threshold values cannot manufacture the requested inequality. The Ramsey observation ensures these minima are meaningful.",
+      "quantifiers": "For each fixed positive target order there is a sufficiently large host order for the two guarantees, with no common host-order bound across all target orders required.",
+      "scope_and_credit": "Dyson and McKay invoke Ramsey’s theorem to define both parameters. This auxiliary existence fact leaves their asymptotic comparison in Question Four open in the cited version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first target order is allowed, and the cutoff may skip any finite initial segment. A zero bound follows from the ordering of the minima, while arbitrary positive bounds are still required.",
+      "clause": "positive-infinite-exact-minus-at-least-gap",
+      "conclusion": "The at-least-order threshold plus the bound lies at or below the exact-order threshold throughout the tail. This is divergence of the gap to positive infinity.",
+      "definitions": "The gap is the exact-order minimum minus the at-least-order minimum. Lean states the same comparison by adding the bound to the at-least-order minimum.",
+      "dependencies": "The additive inequality is equivalent to the ordinary integer difference bound by moving the at-least-order threshold to the other side. Integer test bounds are cofinal among real bounds.",
+      "hypotheses": "Only the tail condition and positivity built into the cutoff restrict the target order. Both minima are defined by the universal finite simple graph guarantees.",
+      "nonvacuity": "Every natural cutoff has infinitely many eligible target orders. The quantifier requires an eventual inequality for all of them, which cannot be witnessed by a subsequence or a fixed finite check.",
+      "quantifiers": "Every nonnegative integer bound has a positive cutoff, and the inequality must then hold at every integer target order at least that cutoff. The cutoff may depend on the bound.",
+      "scope_and_credit": "Question Four on page two is posed by Dyson and McKay as an open question. The quantified tail ranges over all positive target orders and uses the unrestricted graph thresholds.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "79f2acbf6f3516e21f9d4c32680cdb0a5c17350b0997a7f773c1bb420d06933c",
+  "repository": "lean4human/L4H-20261211-102533-3ACA-RegularInducedSubgraphRamseyThresholdGap",
+  "reviewer_operation": "site-review-OPFRXPDKIMSJpzNOdGuPkBFjmnz_SNDRLjxwClmAMqU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The opening paragraph and two displayed minima on page one of Dyson and McKay’s third version specify finite simple hosts, positive orders and the two guarantees. The frozen manuscript retains both definitions, internal-degree regularity and the full limit question on page two. Its equivalent quantifier form matches the positive cutoff, the quantification over every order in the tail, the two attained least thresholds and the additive gap comparison in Lean. The saved reference identifies Question Four and its authors. The paper’s finite values and threshold bounds and the fixed theorem about a restricted prime-order graph class leave this complete target without a solution in the reviewed materials.",
+  "source_digest": "e969753fa7dbb4d377d6055030939faa7d5ad74b49c69716fa7e538f08011c55",
+  "target_id": "proposition"
+}
