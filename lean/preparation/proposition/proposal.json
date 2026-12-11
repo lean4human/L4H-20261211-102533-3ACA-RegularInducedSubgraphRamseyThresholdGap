@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "All graphs are finite, undirected and simple. A regular induced subgraph is obtained by choosing a set of vertices and keeping every edge with both endpoints in that set. Every chosen vertex must have the same degree within the induced subgraph. The common degree may be zero, and the induced subgraph may be disconnected.",
+      "id": "finite-simple-induced-regular",
+      "lean_fragment": "      ∀ G : SimpleGraph (Fin n),\n        ∃ vertices : Finset (Fin n),\n          sizeCondition vertices.card ∧\n          ∃ degree : ℕ,\n            ∀ v ∈ vertices,\n              Nat.card {w : Fin n // w ∈ vertices ∧ G.Adj v w} = degree",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $k$, let $N_k$ be the least positive integer $n$ for which every graph on $n$ vertices contains a regular induced subgraph on exactly $k$ vertices.",
+      "id": "least-exact-order-threshold",
+      "lean_fragment": "IsLeast (hostOrders (fun size => size = k)) exactThreshold",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $N_{\\ge k}$ be the least positive integer $n$ for which every graph on $n$ vertices contains a regular induced subgraph on at least $k$ vertices.",
+      "id": "least-at-least-order-threshold",
+      "lean_fragment": "IsLeast (hostOrders (fun size => k ≤ size)) atLeastThreshold",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Ramsey's theorem guarantees a clique or an independent set on $k$ vertices at sufficiently large host order, so both thresholds exist.",
+      "id": "ramsey-existence-of-both-minima",
+      "lean_fragment": "        IsLeast (hostOrders (fun size => size = k)) exactThreshold ∧\n        IsLeast (hostOrders (fun size => k ≤ size)) atLeastThreshold",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does\n$$\\lim_{k\\to\\infty}\\bigl(N_k-N_{\\ge k}\\bigr)=+\\infty$$\nhold? Equivalently, for every integer $B\\ge 0$, is there an integer $K\\ge 1$ for which the inequality\n$$N_k-N_{\\ge k}\\ge B$$\nholds for every integer $k\\ge K$?",
+      "id": "positive-infinite-exact-minus-at-least-gap",
+      "lean_fragment": "  ∀ bound : ℕ, ∃ cutoff : ℕ,\n    1 ≤ cutoff ∧\n    ∀ k : ℕ, cutoff ≤ k →\n      ∃ exactThreshold atLeastThreshold : ℕ,\n        IsLeast (hostOrders (fun size => size = k)) exactThreshold ∧\n        IsLeast (hostOrders (fun size => k ≤ size)) atLeastThreshold ∧\n        atLeastThreshold + bound ≤ exactThreshold",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6159e1abb630076cbbf37634fe8ee44dcdc2f44d",
+  "reading": {
+    "en": {
+      "contribution": "The formalization defines both least host orders over finite simple graphs and states the eventual difference with an arbitrary bound and a positive cutoff. It counts degrees within the chosen induced subgraph.",
+      "credit": "Paul W. Dyson and Brendan D. McKay define both thresholds and pose the fourth question in the cited version. They credit Erdős, Fajtlowicz and Staton for the preceding questions about the inverse functions.",
+      "motivation": "Requiring an induced regular subgraph of exactly a prescribed order can take a larger host graph than requiring one of at least that order. The question asks whether the extra number of host vertices eventually exceeds any given bound.",
+      "statement": "For each positive integer $k$, let $N_k$ be the least positive integer $n$ for which every graph on $n$ vertices contains a regular induced subgraph on exactly $k$ vertices. Let $N_{\\ge k}$ be the least positive integer $n$ for which every graph on $n$ vertices contains a regular induced subgraph on at least $k$ vertices.\n\nDoes\n$$\\lim_{k\\to\\infty}\\bigl(N_k-N_{\\ge k}\\bigr)=+\\infty$$\nhold? Equivalently, for every integer $B\\ge 0$, is there an integer $K\\ge 1$ for which the inequality\n$$N_k-N_{\\ge k}\\ge B$$\nholds for every integer $k\\ge K$?",
+      "title": "Does the Ramsey threshold gap for regular induced subgraphs diverge?"
+    },
+    "zh": {
+      "contribution": "形式化在有限简单图上定义两种最小主图阶，用任意非负下界和相应的正整数起点表达最终成立的差值不等式，并在选定的诱导子图内部统计度数。",
+      "credit": "Paul W. Dyson 和 Brendan D. McKay 在所引版本中定义两种阈值并提出第四问。论文把前面的两个反函数问题归功于 Erdős、Fajtlowicz 和 Staton。",
+      "motivation": "为了保证出现恰好指定阶数的正则诱导子图，主图可能需要比保证出现至少该阶数的正则诱导子图拥有更多顶点。本题问所需主图顶点数的差是否最终达到任意给定的下界。",
+      "statement": "对每个正整数 $k$，令 $N_k$ 表示使每个 $n$ 阶图都含有恰好 $k$ 个顶点的正则诱导子图的最小正整数 $n$。令 $N_{\\ge k}$ 表示使每个 $n$ 阶图都含有至少 $k$ 个顶点的正则诱导子图的最小正整数 $n$。\n\n是否有\n$$\\lim_{k\\to\\infty}\\bigl(N_k-N_{\\ge k}\\bigr)=+\\infty$$\n成立？等价地，对每个整数 $B\\ge 0$，是否存在整数 $K\\ge 1$，使得不等式\n$$N_k-N_{\\ge k}\\ge B$$\n对每个整数 $k\\ge K$ 都成立？",
+      "title": "正则诱导子图的两种拉姆齐阈值之差会趋于正无穷吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-102533-3ACA-RegularInducedSubgraphRamseyThresholdGap",
+  "review_scope": {
+    "boundary_cases": "Host orders and cutoffs are positive. The target includes every sufficiently large positive target order, allows degree zero and disconnected induced subgraphs, and includes equality in the at-least guarantee.",
+    "correspondence": {
+      "conclusion": "For every nonnegative bound there is a positive cutoff after which the exact threshold is at least the at-least threshold plus the bound.",
+      "correspondence": "Relabeling covers arbitrary finite hosts. Internal adjacency counts reproduce induced degree, and adding the bound instead of subtracting thresholds preserves the direction and eventual quantifiers.",
+      "definitions": "The opening paragraph and two displayed minima on page one define the least positive host orders that guarantee a regular induced subgraph of the specified exact or minimum order.",
+      "hypotheses": "The host graphs are finite, undirected and simple. The positive host and target orders are retained, and every host of the prescribed order is considered.",
+      "reviewer": "site-review-OPFRXPDKIMSJpzNOdGuPkBFjmnz_SNDRLjxwClmAMqU",
+      "scope": "The target records the affirmative proposition behind the entire fourth question. The separate inverse-function questions, monotonicity question and restricted optimality assertion have distinct statements.",
+      "source_statement": "Section One, Question Four on page two of the cited third version asks whether the exact-order threshold minus the at-least-order threshold tends to positive infinity as target order increases."
+    },
+    "dependencies": "The Lean file imports Mathlib for simple graphs, finite sets, cardinality and least elements. Ramsey’s theorem explains why both minima exist in the source treatment. No solution declaration is used by the target.",
+    "domains": "Natural numbers encode sizes, degrees, thresholds, cutoff and the nonnegative bound. Simple graphs on a finite initial segment encode all finite graphs of the given order up to relabeling.",
+    "nonvacuity": "Both minima exist by the diagonal Ramsey theorem for each positive target order. Every cutoff has a nonempty infinite tail, and arbitrary positive bounds constrain actual minima.",
+    "preparer": "site-publication-6159e1abb630076cbbf37634fe8ee44dcdc2f44d",
+    "reviewer": "site-review-OPFRXPDKIMSJpzNOdGuPkBFjmnz_SNDRLjxwClmAMqU",
+    "source_sha256": "e969753fa7dbb4d377d6055030939faa7d5ad74b49c69716fa7e538f08011c55",
+    "target_digest": "0a450f9ce2a94dbf79471945e6817d548bd58a252a75b54be8e46770e1e85841"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul W. Dyson",
+      "Brendan D. McKay"
+    ],
+    "locator": "Section One, page two, Question Four, immediately after Question Three. The threshold definitions are in the opening paragraph on page one.",
+    "path": "README.md",
+    "prior_credit": "Paul W. Dyson and Brendan D. McKay pose Question Four. The paper credits Erdős, Fajtlowicz and Staton for the earlier questions about the inverse functions.",
+    "revision": "6159e1abb630076cbbf37634fe8ee44dcdc2f44d",
+    "sha256": "e969753fa7dbb4d377d6055030939faa7d5ad74b49c69716fa7e538f08011c55"
+  },
+  "source_digest": "e969753fa7dbb4d377d6055030939faa7d5ad74b49c69716fa7e538f08011c55",
+  "sources": {
+    "README.md": {
+      "sha256": "e969753fa7dbb4d377d6055030939faa7d5ad74b49c69716fa7e538f08011c55"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let hostOrders (sizeCondition : ℕ → Prop) : Set ℕ :=\n    {n | 1 ≤ n ∧\n      ∀ G : SimpleGraph (Fin n),\n        ∃ vertices : Finset (Fin n),\n          sizeCondition vertices.card ∧\n          ∃ degree : ℕ,\n            ∀ v ∈ vertices,\n              Nat.card {w : Fin n // w ∈ vertices ∧ G.Adj v w} = degree}\n  ∀ bound : ℕ, ∃ cutoff : ℕ,\n    1 ≤ cutoff ∧\n    ∀ k : ℕ, cutoff ≤ k →\n      ∃ exactThreshold atLeastThreshold : ℕ,\n        IsLeast (hostOrders (fun size => size = k)) exactThreshold ∧\n        IsLeast (hostOrders (fun size => k ≤ size)) atLeastThreshold ∧\n        atLeastThreshold + bound ≤ exactThreshold\n",
+    "state": "preparing",
+    "target_digest": "0a450f9ce2a94dbf79471945e6817d548bd58a252a75b54be8e46770e1e85841"
+  },
+  "target_id": "proposition"
+}
