@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-102533-3ACA-RegularInducedSubgraphRamseyThresholdGap",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $k$, let $N_k$ be the least positive integer $n$ for which every graph on $n$ vertices contains a regular induced subgraph on exactly $k$ vertices. Let $N_{\\ge k}$ be the least positive integer $n$ for which every graph on $n$ vertices contains a regular induced subgraph on at least $k$ vertices.\n\nDoes\n$$\\lim_{k\\to\\infty}\\bigl(N_k-N_{\\ge k}\\bigr)=+\\infty$$\nhold? Equivalently, for every integer $B\\ge 0$, is there an integer $K\\ge 1$ for which the inequality\n$$N_k-N_{\\ge k}\\ge B$$\nholds for every integer $k\\ge K$?",
+          "title": "Does the Ramsey threshold gap for regular induced subgraphs diverge?",
+          "value": "The question asks whether requiring a regular induced subgraph of exactly the specified order eventually costs arbitrarily many more host vertices than requiring one of at least that order."
+        },
+        "zh": {
+          "statement": "对每个正整数 $k$，令 $N_k$ 表示使每个 $n$ 阶图都含有恰好 $k$ 个顶点的正则诱导子图的最小正整数 $n$。令 $N_{\\ge k}$ 表示使每个 $n$ 阶图都含有至少 $k$ 个顶点的正则诱导子图的最小正整数 $n$。\n\n是否有\n$$\\lim_{k\\to\\infty}\\bigl(N_k-N_{\\ge k}\\bigr)=+\\infty$$\n成立？等价地，对每个整数 $B\\ge 0$，是否存在整数 $K\\ge 1$，使得不等式\n$$N_k-N_{\\ge k}\\ge B$$\n对每个整数 $k\\ge K$ 都成立？",
+          "title": "正则诱导子图的两种拉姆齐阈值之差会趋于正无穷吗？",
+          "value": "这个问题考察，在所要求的子图阶数趋于无穷时，保证存在恰好该阶的正则诱导子图所需的顶点数，是否会比保证存在至少该阶的正则诱导子图所需的顶点数多出任意给定的数量。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul W. Dyson",
+          "Brendan D. McKay"
+        ],
+        "locator": "Section One, page two, Question Four, immediately after Question Three. The threshold definitions are in the opening paragraph on page one.",
+        "path": "README.md",
+        "prior_credit": "Paul W. Dyson and Brendan D. McKay pose Question Four. The paper credits Erdős, Fajtlowicz and Staton for the earlier questions about the inverse functions.",
+        "revision": "6159e1abb630076cbbf37634fe8ee44dcdc2f44d",
+        "sha256": "e969753fa7dbb4d377d6055030939faa7d5ad74b49c69716fa7e538f08011c55"
+      },
+      "state": "preparing",
+      "target_digest": "0a450f9ce2a94dbf79471945e6817d548bd58a252a75b54be8e46770e1e85841"
+    }
+  }
 }
