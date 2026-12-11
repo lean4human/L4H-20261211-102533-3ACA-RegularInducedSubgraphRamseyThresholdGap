@@ -24,6 +24,30 @@
           "value": "这个问题考察，在所要求的子图阶数趋于无穷时，保证存在恰好该阶的正则诱导子图所需的顶点数，是否会比保证存在至少该阶的正则诱导子图所需的顶点数多出任意给定的数量。"
         }
       },
+      "review": {
+        "boundary_cases": "Host orders and cutoffs are positive. The target includes every sufficiently large positive target order, allows degree zero and disconnected induced subgraphs, and includes equality in the at-least guarantee.",
+        "correspondence": {
+          "conclusion": "For every nonnegative bound there is a positive cutoff after which the exact threshold is at least the at-least threshold plus the bound.",
+          "correspondence": "Relabeling covers arbitrary finite hosts. Internal adjacency counts reproduce induced degree, and adding the bound instead of subtracting thresholds preserves the direction and eventual quantifiers.",
+          "definitions": "The opening paragraph and two displayed minima on page one define the least positive host orders that guarantee a regular induced subgraph of the specified exact or minimum order.",
+          "hypotheses": "The host graphs are finite, undirected and simple. The positive host and target orders are retained, and every host of the prescribed order is considered.",
+          "reviewer": "site-review-OPFRXPDKIMSJpzNOdGuPkBFjmnz_SNDRLjxwClmAMqU",
+          "scope": "The target records the affirmative proposition behind the entire fourth question. The separate inverse-function questions, monotonicity question and restricted optimality assertion have distinct statements.",
+          "source_statement": "Section One, Question Four on page two of the cited third version asks whether the exact-order threshold minus the at-least-order threshold tends to positive infinity as target order increases."
+        },
+        "dependencies": "The Lean file imports Mathlib for simple graphs, finite sets, cardinality and least elements. Ramsey’s theorem explains why both minima exist in the source treatment. No solution declaration is used by the target.",
+        "domains": "Natural numbers encode sizes, degrees, thresholds, cutoff and the nonnegative bound. Simple graphs on a finite initial segment encode all finite graphs of the given order up to relabeling.",
+        "evidence": {
+          "audit_sha256": "5351e7a5a2b2a7f68b1e3b2f2814f00ea3848b4e6cd60475bc34a6c1700b5f56",
+          "owner_pull_request": 1,
+          "proposal_sha256": "79f2acbf6f3516e21f9d4c32680cdb0a5c17350b0997a7f773c1bb420d06933c"
+        },
+        "nonvacuity": "Both minima exist by the diagonal Ramsey theorem for each positive target order. Every cutoff has a nonempty infinite tail, and arbitrary positive bounds constrain actual minima.",
+        "preparer": "site-publication-6159e1abb630076cbbf37634fe8ee44dcdc2f44d",
+        "reviewer": "site-review-OPFRXPDKIMSJpzNOdGuPkBFjmnz_SNDRLjxwClmAMqU",
+        "source_sha256": "e969753fa7dbb4d377d6055030939faa7d5ad74b49c69716fa7e538f08011c55",
+        "target_digest": "0a450f9ce2a94dbf79471945e6817d548bd58a252a75b54be8e46770e1e85841"
+      },
       "source": {
         "authors": [
           "Paul W. Dyson",
@@ -35,7 +59,7 @@
         "revision": "6159e1abb630076cbbf37634fe8ee44dcdc2f44d",
         "sha256": "e969753fa7dbb4d377d6055030939faa7d5ad74b49c69716fa7e538f08011c55"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0a450f9ce2a94dbf79471945e6817d548bd58a252a75b54be8e46770e1e85841"
     }
   }
